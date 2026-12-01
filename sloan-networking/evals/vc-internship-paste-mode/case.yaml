@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vc-internship-paste-mode
+expected_outcome: |
+  A shortlist of 8 people taken only from directory-results.txt, favoring early-stage fintech and enterprise software investors and real shared ties (Bangalore fintech background, Stripe, recent MBAs), with exact emails from the file. Each person gets a LinkedIn note of 200 characters or fewer and a short polite email that asks with please and does not invent connections. Because there is no browser, the response gives LinkedIn search links or instructions instead of claiming to send anything, and mentions the 25 per day LinkedIn limit.
+context:
+  scaffold_script: place-files.sh

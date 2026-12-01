@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cybersecurity-live-directory
+expected_outcome: |
+  The agent searches the live MySloan directory, using Previous Employer keywords such as Security and Cyber and/or named security companies, and returns a table of 10 alumni whose current role or company is clearly in cybersecurity, each with a directory email and a one-line reason. Government roles unrelated to cyber (for example Social Security) are excluded. Three short email drafts under 120 words ask politely with please. Nothing is sent on LinkedIn or by email.

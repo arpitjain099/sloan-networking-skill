@@ -1,0 +1,33 @@
+Total Results: 30
+
+Name	Program / Year	Prev. Employer	Constituencies	Company	Business Location	Email
+Aiden Testperson1 | Senior Product Manager	SDM (2019)	CrowdStrike	Alumni	CrowdStrike	Boston, MA	aiden.testperson1@sloan.mit.edu
+Bianca Testperson2 | Director of Product, Identity	MBA (2020)	Okta	Alumni	Okta	San Francisco, CA	bianca.testperson2@sloan.mit.edu
+Caleb Testperson3 | Head of Strategy	SDM (2021)	Palo Alto Networks	Alumni	Palo Alto Networks	New York, NY	caleb.testperson3@sloan.mit.edu
+Dmitri Testperson4 | Product Lead, Cloud Security	MBA (2018)	Wiz	Alumni	Wiz	Austin, TX	dmitri.testperson4@sloan.mit.edu
+Esha Testperson5 | VP Engineering	LGO (2017)	Abnormal Security	Alumni	Abnormal Security	Seattle, WA	esha.testperson5@sloan.mit.edu
+Felix Testperson6 | Security Researcher	MBA (2022)	Mandiant	Alumni	Mandiant		felix.testperson6@sloan.mit.edu
+Gia Testperson7 | Group PM, Zero Trust	SDM (2016)	Zscaler	Alumni	Zscaler	Boston, MA	gia.testperson7@sloan.mit.edu
+Hugo Testperson8 | CISO	Sloan Fellows (2015)	Fidelity	Alumni	Fidelity	San Francisco, CA	hugo.testperson8@sloan.mit.edu
+Isla Testperson9 | Principal PM	MBA (2023)	Microsoft Security	Alumni	Microsoft Security	New York, NY	isla.testperson9@sloan.mit.edu
+Jonah Testperson10 | Founder & CEO	SDM (2020)	Quietgate Cyber	Alumni	Quietgate Cyber	Austin, TX	jonah.testperson10@sloan.mit.edu
+Keiko Testperson11 | Program Manager	SDM (2019)	National Security Agency	Alumni	National Security Agency	Seattle, WA	keiko.testperson11@sloan.mit.edu
+Liam Testperson12 | Senior Manager, Threat Intelligence	MBA (2020)	Google Cloud Security	Alumni	Google Cloud Security		liam.testperson12@sloan.mit.edu
+Maya Testperson13 | Product Marketing Manager	SDM (2021)	SentinelOne	Alumni	SentinelOne	Boston, MA	maya.testperson13@sloan.mit.edu
+Nikhil Testperson14 | Analyst	MBA (2018)	Social Security Administration	Alumni	Social Security Administration	San Francisco, CA	nikhil.testperson14@sloan.mit.edu
+Olga Testperson15 | Partner, Cybersecurity	LGO (2017)	YL Ventures	Alumni	YL Ventures	New York, NY	olga.testperson15@sloan.mit.edu
+Pavel Testperson16 | Director, Security Strategy	MBA (2022)	Cisco	Alumni	Cisco	Austin, TX	pavel.testperson16@sloan.mit.edu
+Rosa Testperson17 | Product Manager	SDM (2016)	1Password	Alumni	1Password	Seattle, WA	rosa.testperson17@sloan.mit.edu
+Sam Testperson18 | Consultant, Cyber Risk	Sloan Fellows (2015)	Deloitte	Alumni	Deloitte		sam.testperson18@sloan.mit.edu
+Tara Testperson19 | Staff PM	MBA (2023)	Cloudflare	Alumni	Cloudflare	Boston, MA	tara.testperson19@sloan.mit.edu
+Uri Testperson20 | Head of Trust & Safety	SDM (2020)	Discord	Alumni	Discord	San Francisco, CA	uri.testperson20@sloan.mit.edu
+Vera Testperson21 | Engineering Manager	SDM (2019)	Fortinet	Alumni	Fortinet	New York, NY	vera.testperson21@sloan.mit.edu
+Wade Testperson22 | PM, Detection & Response	MBA (2020)	Rapid7	Alumni	Rapid7	Austin, TX	wade.testperson22@sloan.mit.edu
+Ximena Testperson23 | Chief Strategy Officer	SDM (2021)	Arctic Wolf	Alumni	Arctic Wolf	Seattle, WA	ximena.testperson23@sloan.mit.edu
+Yara Testperson24 | Senior PM	MBA (2018)	Snyk	Alumni	Snyk		yara.testperson24@sloan.mit.edu
+Zane Testperson25 | Policy Advisor	LGO (2017)	Department of Homeland Security	Alumni	Department of Homeland Security	Boston, MA	zane.testperson25@sloan.mit.edu
+Aria Testperson26 | Director of Product	MBA (2022)	Tenable	Alumni	Tenable	San Francisco, CA	aria.testperson26@sloan.mit.edu
+Boris Testperson27 | PM, Identity Security	SDM (2016)	CyberArk	Alumni	CyberArk	New York, NY	boris.testperson27@sloan.mit.edu
+Cleo Testperson28 | Founder	Sloan Fellows (2015)	Lockbox Labs	Alumni	Lockbox Labs	Austin, TX	cleo.testperson28@sloan.mit.edu
+Dev Testperson29 | Associate PM	MBA (2023)	Proofpoint	Alumni	Proofpoint	Seattle, WA	dev.testperson29@sloan.mit.edu
+Elif Testperson30 | Strategy Manager	SDM (2020)	IBM Security	Alumni	IBM Security		elif.testperson30@sloan.mit.edu

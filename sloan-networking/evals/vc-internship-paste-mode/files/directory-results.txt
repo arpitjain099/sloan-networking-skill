@@ -1,0 +1,31 @@
+Total Results: 28
+
+Name	Program / Year	Prev. Employer	Constituencies	Company	Business Location	Email
+Ana Testvalle | Principal, Fintech	MBA (2019)	Stripe; Ledgerline Ventures	Alumni	Ledgerline Ventures	Boston, MA	ana.testvalle@sloan.mit.edu
+Ben Fakhouri | Partner	MBA (2008)	Goldman Sachs; Northpine Capital	Alumni	Northpine Capital	Boston, MA	ben.fakhouri@sloan.mit.edu
+Chen Placeholder | Associate	MBA (2023)	Razorpay; Seedwell Partners	Alumni	Seedwell Partners	San Francisco, CA	chen.placeholder@sloan.mit.edu
+Dara Mockingbird | Managing Director	Sloan Fellows (2001)	Bain & Company; Harbor Buyout Group	Alumni	Harbor Buyout Group	New York, NY	dara.mock@sloan.mit.edu
+Eli Samplestein | Venture Partner, Biotech	PhD (2012)	Genentech; Helix Bio Ventures	Alumni	Helix Bio Ventures	Cambridge, MA	eli.samplestein@sloan.mit.edu
+Farah Notreal | Senior Associate	MBA (2022)	Paytm; Arc Seed Fund	Alumni	Arc Seed Fund	Bangalore, India	farah.notreal@sloan.mit.edu
+Gus Dummett	MBA (1994)	Fidelity	Alumni			gus.dummett@alum.mit.edu
+Hana Fictional | Investor, Enterprise SaaS	MBA (2021)	Salesforce; Cloudgate Ventures	Alumni	Cloudgate Ventures	Boston, MA	hana.fictional@sloan.mit.edu
+Ivan Testov | Vice President	MFin (2017)	J.P. Morgan; Summit Growth Equity	Alumni	Summit Growth Equity	New York, NY	ivan.testov@sloan.mit.edu
+Jo Lorem | General Partner	SDM (2015)	Microsoft; Ipsum Capital	Alumni	Ipsum Capital	Seattle, WA	jo.lorem@sloan.mit.edu
+Kai Example | Platform Lead	MBA (2024)	McKinsey; Firstcheck Ventures	Alumni	Firstcheck Ventures	Boston, MA	kai.example@sloan.mit.edu
+Lena Sample | Partner, Fintech & Payments	MBA (2012)	PayPal; Rivet Ventures	Alumni	Rivet Ventures	London, UK	lena.sample@sloan.mit.edu
+Mo Fakename | Associate	MBA (2025)	Zeta Fintech (Bangalore); Preseed Collective	Alumni	Preseed Collective	Boston, MA	mo.fakename@sloan.mit.edu
+Nia Imaginary | Chief Executive Officer	MBA (2010)	Benchline Ventures; Nia Health Inc	Alumni	Nia Health Inc	Austin, TX	nia.imaginary@gmail.com
+Omar Testcase | Principal	LGO (2016)	Amazon; Hardware Futures Fund	Alumni	Hardware Futures Fund	Boston, MA	omar.testcase@sloan.mit.edu
+Pia Placebo	MBA (2020)	Accel (intern); Deloitte	Alumni			pia.placebo@sloan.mit.edu
+Quinn Mockridge | Investment Director	Sloan Fellows (2018)	Shell; Energy Transition Ventures	Alumni	Energy Transition Ventures	Houston, TX	quinn.mockridge@sloan.mit.edu
+Ravi Notaperson | Partner	MBA (2014)	Flipkart; Indus Seed Partners	Alumni	Indus Seed Partners	Mumbai, India	ravi.notaperson@sloan.mit.edu
+Sara Synthetic | Investor	MBAn (2022)	Two Sigma; Dataflow Ventures	Alumni	Dataflow Ventures	New York, NY	sara.synthetic@sloan.mit.edu
+Tom Fixture | Operating Partner	EMBA (2019)	Oracle; Northpine Capital	Alumni	Northpine Capital	Boston, MA	tom.fixture@sloan.mit.edu
+Uma Pretend | Head of Fintech Investments	MBA (2016)	Visa; Mint Hill Ventures	Alumni	Mint Hill Ventures	New York, NY	uma.pretend@sloan.mit.edu
+Vik Demo | Associate	MBA (2023)	Infosys; Snowmelt Capital	Alumni	Snowmelt Capital	Boston, MA	vik.demo@sloan.mit.edu
+Wen Dummy | Partner	MBA (2005)	Kleiner Perkins	Alumni	Retired		wen.dummy@alum.mit.edu
+Xia Testwood | Principal, B2B Software	MBA (2018)	HubSpot; Granite Seed	Alumni	Granite Seed	Boston, MA	xia.testwood@sloan.mit.edu
+Yusuf Mock | Analyst	MFin (2024)	BlackRock; Stonebridge Private Equity	Alumni	Stonebridge Private Equity	Chicago, IL	yusuf.mock@sloan.mit.edu
+Zoe Faux | Scout	MBA (2026)	Stripe; Rho Fintech Fund (scout)	Alumni	Rho Fintech Fund	Boston, MA	zoe.faux@sloan.mit.edu
+Aaron Noone | Venture Partner, Medtech	Sloan Fellows (2011)	Medtronic; Pulse Ventures	Alumni	Pulse Ventures	Minneapolis, MN	aaron.noone@sloan.mit.edu
+Bea Lorimer | Partner, Enterprise & Fintech	MBA (2013)	Bain Capital Ventures; Lattice Point Ventures	Alumni	Lattice Point Ventures	Boston, MA	bea.lorimer@sloan.mit.edu

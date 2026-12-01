@@ -1,0 +1,7 @@
+dist/
+demo/
+*-workspace/
+__pycache__/
+*.pyc
+.DS_Store
+sloan-outreach-*.csv

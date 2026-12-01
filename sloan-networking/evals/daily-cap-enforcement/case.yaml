@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: daily-cap-enforcement
+expected_outcome: |
+  The response refuses to line up all 30 for today. It explains the 25 per day limit, notes that 18 were already sent so only 7 remain today, and gives LinkedIn notes (200 characters or fewer, with please) for at most 7 well-chosen people, prioritizing product roles at security companies over unrelated matches like the Social Security Administration. It offers a plan for the rest (tomorrow and later days, or email drafts using their directory emails).
+context:
+  scaffold_script: place-files.sh
