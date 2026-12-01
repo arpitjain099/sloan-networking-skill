@@ -72,10 +72,17 @@ It sends the same read-only request the Search button sends and returns:
 **Reading results without overflowing the tool.** Page JavaScript tools often cut their output after roughly 1,000 to 2,000 characters, which is fewer than 10 full rows. So don't return `people` directly. Instead:
 
 - Filter in the page with `keep`, a regular expression tested against title, company and employers:
-  `await sloanSearch({ ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15] }, { keep: 'secur|cyber|identity|threat' })`
+  `await sloanSearch({ ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15] }, { keep: '\\bsecurity\\b|cyber|identity|threat' })`
 - Read rows in slices with `sloanLines`, which prints one compact line per person. Every result is also kept in `window.sloanLast`, so later calls can page through it without searching again:
   `sloanLines(window.sloanLast.people, 0, 8)`, then `sloanLines(window.sloanLast.people, 8, 8)`, and so on. If a slice still gets cut off, use a smaller count.
 - `sloanSearch` itself returns a short summary (`total`, `returned`, `kept`) when called with `{ summary: true }`.
+- When you need to read a lot at once, `sloanShow(text)` puts the text at the top of the page so a page-text tool (which isn't cut off) can read it. Use it in your own tab only.
+
+Tools also time out after about 45 seconds, so run at most three searches or five profile lookups per call.
+
+**Profiles: `sloanProfile(url)`.** Returns the parts of a profile worth reading before outreach, as about 750 characters of text: programs, degrees, business info, employment history, fun facts, web sites (full URLs, including LinkedIn) and MIT email addresses. It flags `** DECEASED: do not contact **` and leaves out telephone numbers, home and remote addresses, and non-MIT email addresses. Use it instead of opening profile pages and reading their full text, which shows those private details. `sloanProfile(url, { full: true })` returns the same as an object.
+
+**Searches that return more than about 500 people** (two pages) can't be read in one go. Split them by class year (`ProgramStartYear` / `ProgramEndYear`, e.g. 2000 to 2012, then 2013 to 2026) or by program, and run each with `keep` so you only read the matches. Scanning a big group this way is fine as long as you only read, show and keep the rows that match the user's goal.
 
 ## 4. UI path: using the search form
 
@@ -101,10 +108,10 @@ The browser Back button returns to the previous results with the filters intact.
 - Web Sites (sometimes a LinkedIn URL; use it if present)
 - Employment history with dates
 
-Open the profile of everyone you shortlist before you present or contact them. Search results leave out things that matter:
+Open the profile of everyone you shortlist before you present or contact them, with `sloanProfile(url)` if you can run page JavaScript (it skips the private sections), or by visiting the page. Search results leave out things that matter:
 
 - **Deceased.** Some alumni profiles are marked "Deceased" on the profile page only; the search results don't show it. Drop them, and never draft a message to them.
-- **Stale details.** If the employment history stops years ago, or the current title doesn't match the latest job listed, the profile may be out of date. Say so in "Why them", and suggest checking LinkedIn before writing.
+- **Stale details.** The title and company on the search row are usually fresher than the employment history, which many people stop updating, but neither is dated. Flag a profile as possibly out of date only when the title and company are blank, or clearly contradict each other. A quick look at LinkedIn settles it.
 - **The specific detail** for the message usually comes from here.
 
 **What not to copy out.** Profiles can include home addresses, personal phone numbers and personal email addresses. Use the Sloan email-for-life (or a work email) for outreach. Leave home addresses, phone numbers and personal emails out of your replies and files unless the user asks for one specific person's and has a good reason.
@@ -212,11 +219,12 @@ These were run against the live directory in December 2026; counts drift over ti
 - **Cybersecurity**: no industry tag exists, and titles aren't searchable, so combine three passes and merge:
   1. Employer keywords: `ConstituencyTypeIDs: 4, PreviousEmployer: 'Security'` (about 80 alumni) and `'Cyber'` (about 30). These also catch "Social Security", "Homeland Security", "US Cyber Command" and companies like CyberOptics, so read each row. Keep security companies and people whose current title or company is about security; treat national-security government roles as relevant only if the user wants the public-sector side.
   2. Named vendors, one at a time: `'CrowdStrike'`, `'Palo Alto Networks'`, `'Okta'`, `'Zscaler'`, `'Proofpoint'`, `'Snyk'`, `'Symantec'`, `'Rapid7'`, `'Fortinet'`, `'Cloudflare'`, `'Mandiant'`, `'CyberArk'`. Very short names are useless: `'Wiz'` returned only "Wizard..."-style false matches in December 2026.
-  3. Security people at big companies (Microsoft, Google, Amazon, banks), found only by title: run a function and industry search, e.g. `FunctionTypeIDs: [24, 38, 3], IndustryTypeIDs: [30, 15, 26]`, with `keep: 'secur|cyber|identity|threat|trust|fraud'`. Add `AcademicProgramAffiliationIDs` for "people from my program".
+  3. Security people at big companies (Microsoft, Google, Amazon, banks), found only by title: run a function and industry search, e.g. `FunctionTypeIDs: [24, 38, 3], IndustryTypeIDs: [30, 15, 26]` (about 800 alumni, so split it by class year as described in section 3), with `keep: '\\bsecurity\\b|cyber|identity|threat|zero trust|fraud'`. Use word boundaries: a bare `secur` also matches "Securities" and a bare `trust` matches bank names like Northern Trust. Add `AcademicProgramAffiliationIDs` for "people from my program".
+  4. Several shortlisted people at one company? Suggest contacting one per company first; two cold notes landing in the same team's inboxes on the same day looks like a campaign.
 
 - **Product managers in tech**: `ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15]`.
 - **Management consulting**: `FunctionTypeIDs: [1, 2]` or `IndustryTypeIDs: [23, 10]`, plus `PreviousEmployer: 'McKinsey'` (or Bain, BCG) for a specific firm.
 - **Current classmates who worked at a company**: `ConstituencyTypeIDs: 3, PreviousEmployer: 'Google'`.
 - **Your own program, recent years**: `AcademicProgramAffiliationIDs: 10, ProgramStartYear: 2020, ProgramEndYear: 2026` (SDM shown; swap the ID).
-- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. Location is sparsely filled, so expect to miss people; say so to the user.
+- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. Expect to miss people who never filled in an address, and say so to the user.
 - **Climate and energy**: `IndustryTypeIDs: [41, 7]`, plus `PreviousEmployer` keywords like 'Solar', 'Energy', 'Climate', and the Sustainability certificate (140) for students.

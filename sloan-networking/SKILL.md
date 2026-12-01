@@ -66,10 +66,11 @@ Score each candidate on what matters for the goal:
 - **Seniority for the ask**: recent alumni for internship and recruiting process questions; senior people for strategy, hiring, or investing advice.
 - **Freshness**: a profile with a current title and company beats an empty one.
 
-Open the profile page of everyone you shortlist (up to about twice the number you need) before presenting them:
+Open the profile of everyone you shortlist (up to about twice the number you need) before presenting them. With page JavaScript, use `sloanProfile(url)` from the search script; it returns the useful parts and leaves out phone numbers and home addresses. Then:
 
 - Drop anyone marked **Deceased**. Search results don't show it; only the profile does.
-- If the employment history stops years ago, flag the details as possibly stale.
+- Flag the details as possibly stale only when the title and company are blank or contradict each other.
+- If several picks work at the same company, suggest contacting one of them first.
 - Look under "Web Sites" for a LinkedIn URL, which saves a search later.
 - Use the Sloan or work email. Leave home addresses, personal phone numbers and personal emails out of everything you show or save.
 
@@ -88,6 +89,7 @@ Read `references/messages.md` for templates and the style rules. In short:
 - **Email**: a short subject and under 120 words. Who the user is, why this person, one small ask (a 15 to 20 minute chat) phrased with "please", and a thank you.
 - Every message must be specific to the person. If you can't say why this person in particular, they probably don't belong on the list.
 - Sign with the name the user gives. If they haven't said, use the name shown on their MySloan account and mention that they can change it.
+- If you don't know the user's background and can't ask, leave a clearly marked placeholder such as `[one line about your background]` rather than inventing one, and point it out.
 
 ## Step 6: LinkedIn connection requests (browser mode)
 

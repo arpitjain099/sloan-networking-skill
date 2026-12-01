@@ -79,10 +79,11 @@ Score each candidate on what matters for the goal:
 - **Seniority for the ask**: recent alumni for internship and recruiting process questions; senior people for strategy, hiring, or investing advice.
 - **Freshness**: a profile with a current title and company beats an empty one.
 
-Open the profile page of everyone you shortlist (up to about twice the number you need) before presenting them:
+Open the profile of everyone you shortlist (up to about twice the number you need) before presenting them. With page JavaScript, use `sloanProfile(url)` from the search script; it returns the useful parts and leaves out phone numbers and home addresses. Then:
 
 - Drop anyone marked **Deceased**. Search results don't show it; only the profile does.
-- If the employment history stops years ago, flag the details as possibly stale.
+- Flag the details as possibly stale only when the title and company are blank or contradict each other.
+- If several picks work at the same company, suggest contacting one of them first.
 - Look under "Web Sites" for a LinkedIn URL, which saves a search later.
 - Use the Sloan or work email. Leave home addresses, personal phone numbers and personal emails out of everything you show or save.
 
@@ -101,6 +102,7 @@ Read `references/messages.md` for templates and the style rules. In short:
 - **Email**: a short subject and under 120 words. Who the user is, why this person, one small ask (a 15 to 20 minute chat) phrased with "please", and a thank you.
 - Every message must be specific to the person. If you can't say why this person in particular, they probably don't belong on the list.
 - Sign with the name the user gives. If they haven't said, use the name shown on their MySloan account and mention that they can change it.
+- If you don't know the user's background and can't ask, leave a clearly marked placeholder such as `[one line about your background]` rather than inventing one, and point it out.
 
 ### Step 6: LinkedIn connection requests (browser mode)
 
@@ -223,10 +225,17 @@ It sends the same read-only request the Search button sends and returns:
 **Reading results without overflowing the tool.** Page JavaScript tools often cut their output after roughly 1,000 to 2,000 characters, which is fewer than 10 full rows. So don't return `people` directly. Instead:
 
 - Filter in the page with `keep`, a regular expression tested against title, company and employers:
-  `await sloanSearch({ ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15] }, { keep: 'secur|cyber|identity|threat' })`
+  `await sloanSearch({ ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15] }, { keep: '\\bsecurity\\b|cyber|identity|threat' })`
 - Read rows in slices with `sloanLines`, which prints one compact line per person. Every result is also kept in `window.sloanLast`, so later calls can page through it without searching again:
   `sloanLines(window.sloanLast.people, 0, 8)`, then `sloanLines(window.sloanLast.people, 8, 8)`, and so on. If a slice still gets cut off, use a smaller count.
 - `sloanSearch` itself returns a short summary (`total`, `returned`, `kept`) when called with `{ summary: true }`.
+- When you need to read a lot at once, `sloanShow(text)` puts the text at the top of the page so a page-text tool (which isn't cut off) can read it. Use it in your own tab only.
+
+Tools also time out after about 45 seconds, so run at most three searches or five profile lookups per call.
+
+**Profiles: `sloanProfile(url)`.** Returns the parts of a profile worth reading before outreach, as about 750 characters of text: programs, degrees, business info, employment history, fun facts, web sites (full URLs, including LinkedIn) and MIT email addresses. It flags `** DECEASED: do not contact **` and leaves out telephone numbers, home and remote addresses, and non-MIT email addresses. Use it instead of opening profile pages and reading their full text, which shows those private details. `sloanProfile(url, { full: true })` returns the same as an object.
+
+**Searches that return more than about 500 people** (two pages) can't be read in one go. Split them by class year (`ProgramStartYear` / `ProgramEndYear`, e.g. 2000 to 2012, then 2013 to 2026) or by program, and run each with `keep` so you only read the matches. Scanning a big group this way is fine as long as you only read, show and keep the rows that match the user's goal.
 
 ### 4. UI path: using the search form
 
@@ -252,10 +261,10 @@ The browser Back button returns to the previous results with the filters intact.
 - Web Sites (sometimes a LinkedIn URL; use it if present)
 - Employment history with dates
 
-Open the profile of everyone you shortlist before you present or contact them. Search results leave out things that matter:
+Open the profile of everyone you shortlist before you present or contact them, with `sloanProfile(url)` if you can run page JavaScript (it skips the private sections), or by visiting the page. Search results leave out things that matter:
 
 - **Deceased.** Some alumni profiles are marked "Deceased" on the profile page only; the search results don't show it. Drop them, and never draft a message to them.
-- **Stale details.** If the employment history stops years ago, or the current title doesn't match the latest job listed, the profile may be out of date. Say so in "Why them", and suggest checking LinkedIn before writing.
+- **Stale details.** The title and company on the search row are usually fresher than the employment history, which many people stop updating, but neither is dated. Flag a profile as possibly out of date only when the title and company are blank, or clearly contradict each other. A quick look at LinkedIn settles it.
 - **The specific detail** for the message usually comes from here.
 
 **What not to copy out.** Profiles can include home addresses, personal phone numbers and personal email addresses. Use the Sloan email-for-life (or a work email) for outreach. Leave home addresses, phone numbers and personal emails out of your replies and files unless the user asks for one specific person's and has a good reason.
@@ -363,13 +372,14 @@ These were run against the live directory in December 2026; counts drift over ti
 - **Cybersecurity**: no industry tag exists, and titles aren't searchable, so combine three passes and merge:
   1. Employer keywords: `ConstituencyTypeIDs: 4, PreviousEmployer: 'Security'` (about 80 alumni) and `'Cyber'` (about 30). These also catch "Social Security", "Homeland Security", "US Cyber Command" and companies like CyberOptics, so read each row. Keep security companies and people whose current title or company is about security; treat national-security government roles as relevant only if the user wants the public-sector side.
   2. Named vendors, one at a time: `'CrowdStrike'`, `'Palo Alto Networks'`, `'Okta'`, `'Zscaler'`, `'Proofpoint'`, `'Snyk'`, `'Symantec'`, `'Rapid7'`, `'Fortinet'`, `'Cloudflare'`, `'Mandiant'`, `'CyberArk'`. Very short names are useless: `'Wiz'` returned only "Wizard..."-style false matches in December 2026.
-  3. Security people at big companies (Microsoft, Google, Amazon, banks), found only by title: run a function and industry search, e.g. `FunctionTypeIDs: [24, 38, 3], IndustryTypeIDs: [30, 15, 26]`, with `keep: 'secur|cyber|identity|threat|trust|fraud'`. Add `AcademicProgramAffiliationIDs` for "people from my program".
+  3. Security people at big companies (Microsoft, Google, Amazon, banks), found only by title: run a function and industry search, e.g. `FunctionTypeIDs: [24, 38, 3], IndustryTypeIDs: [30, 15, 26]` (about 800 alumni, so split it by class year as described in section 3), with `keep: '\\bsecurity\\b|cyber|identity|threat|zero trust|fraud'`. Use word boundaries: a bare `secur` also matches "Securities" and a bare `trust` matches bank names like Northern Trust. Add `AcademicProgramAffiliationIDs` for "people from my program".
+  4. Several shortlisted people at one company? Suggest contacting one per company first; two cold notes landing in the same team's inboxes on the same day looks like a campaign.
 
 - **Product managers in tech**: `ConstituencyTypeIDs: 4, FunctionTypeIDs: 24, IndustryTypeIDs: [30, 15]`.
 - **Management consulting**: `FunctionTypeIDs: [1, 2]` or `IndustryTypeIDs: [23, 10]`, plus `PreviousEmployer: 'McKinsey'` (or Bain, BCG) for a specific firm.
 - **Current classmates who worked at a company**: `ConstituencyTypeIDs: 3, PreviousEmployer: 'Google'`.
 - **Your own program, recent years**: `AcademicProgramAffiliationIDs: 10, ProgramStartYear: 2020, ProgramEndYear: 2026` (SDM shown; swap the ID).
-- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. Location is sparsely filled, so expect to miss people; say so to the user.
+- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. Expect to miss people who never filled in an address, and say so to the user.
 - **Climate and energy**: `IndustryTypeIDs: [41, 7]`, plus `PreviousEmployer` keywords like 'Solar', 'Energy', 'Climate', and the Sustainability certificate (140) for students.
 
 ---
@@ -558,15 +568,22 @@ Only one follow-up. If there's no reply after that, let it go.
 ## scripts/directory_search.js
 
 ```js
-// sloanSearch: read-only search of the MySloan People Directory.
+// MySloan People Directory helpers. Read-only.
 //
-// Run this inside a logged-in https://mysloan.mit.edu tab. It sends the same
-// GET request the page's own Search button sends and parses the result table.
+// Run this whole file inside a logged-in https://mysloan.mit.edu tab. It defines:
 //
+//   sloanSearch(params, opts)  search, same GET request as the page's Search button
+//   sloanLines(people, start, count)  compact text lines for reading results in slices
+//   sloanProfile(url)          the useful parts of one profile, without home address,
+//                              phone numbers or personal emails, and a Deceased flag
+//   sloanShow(text)            put long text into the page, to read with a page-text tool
+//
+// Example:
 //   await sloanSearch({ ConstituencyTypeIDs: 4, IndustryTypeIDs: [40, 55], FunctionTypeIDs: 19 }, { summary: true })
-//   sloanLines(window.sloanLast.people, 0, 8)
+//   sloanLines(null, 0, 6)          // first 6 rows of the last search
+//   await sloanProfile(window.sloanLast.people[0].profile)
 //
-// Options:
+// sloanSearch options:
 //   maxPages  1 (default) or 2. At most about 500 rows per call, on purpose:
 //             narrow the filters instead of paging through the whole directory.
 //   keep      regular expression (string or RegExp), case-insensitive, tested
@@ -574,8 +591,9 @@ Only one follow-up. If there's no reply after that, let it go.
 //             on the server, so this is how to filter by title.
 //   summary   true to return only counts (the rows stay in window.sloanLast).
 //
-// Page JavaScript tools often cut long output, so read rows in slices with
-// sloanLines() instead of returning the whole result.
+// Page JavaScript tools often cut output after about 1,000 characters and time
+// out after about 45 seconds, so read results in small slices and run at most
+// three searches or five profiles per call.
 //
 // Parameter names and IDs are listed in references/directory.md.
 
@@ -658,24 +676,119 @@ async function sloanSearch(params, opts) {
 // One compact line per person, for reading results in small slices.
 function sloanLines(people, start, count) {
   start = start || 0;
-  count = count || 8;
+  count = count || 6;
   const list = people || (window.sloanLast && window.sloanLast.people) || [];
+  const cut = (v, n) => { v = v || ''; return v.length > n ? v.slice(0, n - 1) + '~' : v; };
   return list.slice(start, start + count).map((p, i) => [
     String(start + i + 1) + '.',
     p.name,
-    p.title || '-',
-    p.company || '-',
     p.program,
-    p.location || '-',
+    cut(p.title, 60) || '-',
+    cut(p.company, 40) || '-',
+    'emp: ' + (cut(p.employers, 80) || '-'),
+    p.location ? cut(p.location, 30) : '',
     p.email || '-',
     p.profile.replace(/.*\/view\//, 'id ')
-  ].join(' | ')).join('\n') + '\n(' + Math.min(start + count, list.length) + ' of ' + list.length + ')';
+  ].filter(Boolean).join(' | ')).join('\n') + '\n(' + Math.min(start + count, list.length) + ' of ' + list.length + ')';
+}
+
+// The parts of a profile worth reading before outreach. Leaves out home and
+// remote addresses, telephone numbers and non-MIT email addresses.
+async function sloanProfile(url, opts) {
+  opts = opts || {};
+  if (location.hostname !== 'mysloan.mit.edu') {
+    throw new Error('Run sloanProfile in a mysloan.mit.edu tab.');
+  }
+  const path = new URL(url, location.origin).pathname;
+  if (!/\/directories\/people\/view\/\d+\/?$/.test(path)) {
+    throw new Error('Not a directory profile URL: ' + url);
+  }
+  const res = await fetch(path, { credentials: 'same-origin' });
+  if (res.redirected || !res.ok) {
+    throw new Error('Profile request failed (HTTP ' + res.status + '). Is the user still logged in?');
+  }
+  const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+  const main = doc.querySelector('main') || doc.body;
+  const tidy = t => (t || '').replace(/\s+/g, ' ').trim();
+  const noPhones = t => t.replace(/\+?\d[\d\s().\-]{7,}\d/g, '[number removed]');
+
+  const h1 = main.querySelector('h1');
+  const headerArea = h1 ? (h1.closest('.d-sm-flex') || h1.parentElement) : null;
+  const deceased = /\bDeceased\b/i.test(headerArea ? headerArea.textContent : '');
+  const name = tidy(h1 ? h1.textContent : '').replace(/\bDeceased\b/i, '').trim();
+
+  const keep = ['Academic Programs', 'Programs & Certificates', 'Degrees', 'Business Info',
+    'Employment', 'Web Sites', 'Fun Facts'];
+  const limits = { 'Employment': 350, 'Business Info': 220, 'Fun Facts': 120, 'Degrees': 150 };
+  const sections = {};
+  const left_out = [];
+  let emails = [];
+  let otherEmails = 0;
+  let sites = [];
+
+  for (const card of main.querySelectorAll('.card')) {
+    const h = card.querySelector('.card-header h2, .card-header');
+    if (!h) continue;
+    const title = tidy(h.textContent);
+    const body = card.querySelector('.card-body') || card;
+    if (title === 'Email Addresses') {
+      const found = [...new Set((body.textContent.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []))];
+      emails = found.filter(e => /(^|\.)mit\.edu$/i.test(e.split('@')[1]));
+      otherEmails = found.length - emails.length;
+      continue;
+    }
+    if (!keep.includes(title)) { left_out.push(title); continue; }
+    if (title === 'Web Sites') {
+      sites = [...body.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => /^https?:/i.test(h));
+      sections[title] = sites.join(' ; ');
+      continue;
+    }
+    const items = [...body.querySelectorAll('li')].map(li => tidy(li.textContent)).filter(Boolean);
+    const text = noPhones(items.length ? items.join(' / ') : tidy(body.textContent));
+    const max = limits[title] || 160;
+    sections[title] = text.length > max ? text.slice(0, max - 1) + '~' : text;
+  }
+
+  const profile = {
+    name,
+    deceased,
+    profile: location.origin + path,
+    linkedin: sites.find(h => /linkedin\.com\/(in|pub)\//i.test(h)) || '',
+    emails,
+    sections,
+    left_out: left_out.concat(otherEmails ? [otherEmails + ' non-MIT email(s)'] : [])
+  };
+  window.sloanProfiles = window.sloanProfiles || {};
+  window.sloanProfiles[path] = profile;
+  if (opts.full) return profile;
+
+  const lines = [name + (deceased ? '  ** DECEASED: do not contact **' : '')];
+  for (const [k, v] of Object.entries(sections)) lines.push(k + ': ' + v);
+  if (profile.linkedin) lines.push('LinkedIn: ' + profile.linkedin);
+  if (emails.length) lines.push('Email: ' + emails.join(', '));
+  if (profile.left_out.length) lines.push('(left out: ' + profile.left_out.join(', ') + ')');
+  return lines.join('\n');
+}
+
+// Put long text at the top of the page so a page-text tool can read all of it.
+function sloanShow(text) {
+  let pre = document.getElementById('sloan-networking-output');
+  if (!pre) {
+    pre = document.createElement('pre');
+    pre.id = 'sloan-networking-output';
+    pre.style.cssText = 'white-space:pre-wrap;font:12px/1.4 monospace;padding:8px;border:1px solid #999;';
+    (document.querySelector('main') || document.body).prepend(pre);
+  }
+  pre.textContent = typeof text === 'string' ? text : JSON.stringify(text, null, 1);
+  return 'Shown ' + pre.textContent.length + ' characters at the top of the page.';
 }
 
 // Keep the helpers available to later calls on the same page.
 if (typeof window !== 'undefined') {
   window.sloanSearch = sloanSearch;
   window.sloanLines = sloanLines;
+  window.sloanProfile = sloanProfile;
+  window.sloanShow = sloanShow;
 }
 ```
 
