@@ -2,6 +2,8 @@
 
 A skill for Claude (and a paste-in prompt for ChatGPT) that searches the MySloan People Directory for alumni and classmates who match what you're looking for, picks the best fits, gets their emails, drafts a personal note for each one, and can send LinkedIn connection requests for you. It will never send more than 25 in a day.
 
+**[Watch the 90-second demo](https://github.com/arpitjain099/sloan-networking-skill/releases/download/v1.1.0/sloan-networking-demo.mp4)** (names, photos and emails blurred).
+
 **Who it's for:** anyone at MIT Sloan looking for a job or an internship, exploring a career switch, or who just wants to meet more fellow Sloanies. The directory has about 41,000 alumni and 2,200 current students. This helps you find the twenty who matter to you.
 
 ## What you can ask
