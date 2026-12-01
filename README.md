@@ -71,6 +71,15 @@ Claude Code also keeps a small ledger at `~/.sloan-networking/` so the daily lim
 - **LinkedIn and automation.** LinkedIn's User Agreement restricts automated activity on the site. The skill keeps you in the loop, works one invitation at a time, and stays far below LinkedIn's limits, but the account is yours, so use your judgement. If you'd rather click Connect yourself, ask for "shortlist and notes only".
 - **Free LinkedIn accounts** can only add a personal note to a few invitations per month. When that runs out, the skill asks whether to send without a note and let the email do the talking.
 
+## How it was tested
+
+- Directory searches, filters and profile reading were checked against the live MySloan directory in December 2026 (VC, cybersecurity, product, current students, by program and year).
+- Today's LinkedIn invitation count was checked against a real account's Sent and Connections pages. No invitations were sent during testing.
+- Fresh AI agents that had only the skill ran realistic requests, including someone asking to send 30 requests after already sending 18 (the skill gives 7 and plans the rest). Test cases live in `sloan-networking/evals/` and use made-up people.
+- The daily-limit ledger has unit tests, run on every push.
+
+If MySloan or LinkedIn change their pages, parts of this can break. Please open an issue if something looks off.
+
 ## Repo layout
 
 ```
@@ -79,7 +88,7 @@ sloan-networking/            the skill (this folder is what gets installed)
   references/directory.md    every directory filter, its ID, and tested search recipes
   references/linkedin.md     counting today's invitations, finding the right profile, sending
   references/messages.md     note and email templates
-  scripts/directory_search.js   read-only directory search, run inside the MySloan tab
+  scripts/directory_search.js   read-only directory search and profile reader, run inside the MySloan tab
   scripts/linkedin_today.js     counts today's invitations from LinkedIn's own pages
   scripts/ledger.py             daily and weekly limit ledger (Claude Code / desktop)
 paste/sloan-networking-prompt.md   single-file version for ChatGPT and other chats
