@@ -31,10 +31,13 @@ sloan-networking skill; everything the skill's files contain is included here.
 
 Differences from the installed skill:
 
-- `scripts/ledger.py` is not included. Keep a running count of LinkedIn invitations in
-  this conversation and check LinkedIn's own pages, as described in the LinkedIn section.
-- The JavaScript helpers are included at the end. Use them only if you can run JavaScript
-  inside a browser tab where the user is logged in. Otherwise use the UI path or paste mode.
+- `scripts/ledger.py` is not included. Skip every step that mentions it. Instead, keep a
+  running count of LinkedIn invitations in this conversation and check LinkedIn's own
+  pages, as the LinkedIn reference section describes (including the weekly count).
+- When the instructions point to a "section below", it is further down in this same
+  message. The JavaScript helpers are at the very end. Use them only if you can run
+  JavaScript inside a browser tab where the user is logged in; otherwise use the UI
+  path or paste mode.
 
 Start by asking the user what kind of people they want to meet and why, unless they
 have already said.
@@ -53,27 +56,44 @@ def strip_frontmatter(text):
     return re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
 
 
-def demote_headings(text):
-    # Shift every markdown heading one level down so the sections nest under the paste file.
+def demote_headings(text, levels=1):
+    # Shift every markdown heading down so the sections nest under the paste file.
     out, in_code = [], False
     for line in text.splitlines():
         if line.startswith("```"):
             in_code = not in_code
         if not in_code and re.match(r"#{1,5} ", line):
-            line = "#" + line
+            line = "#" * levels + line
         out.append(line)
     return "\n".join(out).strip() + "\n"
 
 
+SECTION_NAMES = {
+    "references/directory.md": "Directory reference",
+    "references/linkedin.md": "LinkedIn reference",
+    "references/messages.md": "Messages reference",
+    "scripts/directory_search.js": "directory_search.js script",
+    "scripts/linkedin_today.js": "linkedin_today.js script",
+}
+
+
+def point_to_sections(text):
+    # In the paste version, file paths become pointers to sections of the same message.
+    for path, name in SECTION_NAMES.items():
+        text = text.replace("`%s`" % path, "the **%s** section below" % name)
+    return text
+
+
 def paste_text():
-    parts = [PASTE_HEADER, demote_headings(strip_frontmatter(read(os.path.join(SKILL_DIR, "SKILL.md"))))]
+    skill = point_to_sections(strip_frontmatter(read(os.path.join(SKILL_DIR, "SKILL.md"))))
+    parts = [PASTE_HEADER, demote_headings(skill)]
     for name in REFERENCES:
-        body = read(os.path.join(SKILL_DIR, "references", name))
-        parts.append("\n---\n\n<!-- references/%s -->\n\n" % name)
-        parts.append(demote_headings(body))
+        body = point_to_sections(read(os.path.join(SKILL_DIR, "references", name)))
+        parts.append("\n---\n\n## %s\n\n" % SECTION_NAMES["references/" + name])
+        parts.append(demote_headings(body, 2))
     for name in SCRIPTS:
         body = read(os.path.join(SKILL_DIR, "scripts", name))
-        parts.append("\n---\n\n## scripts/%s\n\n```js\n%s```\n" % (name, body))
+        parts.append("\n---\n\n## %s\n\n```js\n%s```\n" % (SECTION_NAMES["scripts/" + name], body))
     return "".join(parts)
 
 

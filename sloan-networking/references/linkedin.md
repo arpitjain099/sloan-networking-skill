@@ -33,6 +33,12 @@ Today's count is the **highest** of:
 
 Remaining today = 25 minus that highest number. Pass the LinkedIn figure to the ledger as `--linkedin-today N` so it applies the same rule.
 
+"Today" is deliberately loose in the safe direction: the Sent page is counted over the last 24 hours (so a request sent at 11pm still counts at 9am), and the Connections page by today's date. Both can only over-count, never under-count.
+
+**The weekly ceiling without a ledger.** On the Sent page, `await countSentLast7Days()` counts pending invitations from the last 7 days ("Sent 3 days ago" and newer). Add connections dated in the last 7 days from the Connections page. If the total is near 100, stop for the week.
+
+Both counting scripts only scroll; they never click anything on LinkedIn.
+
 These stamps assume LinkedIn's interface is in English. In another language the scripts find nothing; read the dates on the page yourself instead.
 
 If the counting scripts report `complete: false`, the page didn't load far enough to see an older stamp. Treat the count as at least what was found, scroll further, and count again.

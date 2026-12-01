@@ -2,7 +2,15 @@
 
 A skill for Claude (and a paste-in prompt for ChatGPT) that searches the MySloan People Directory for alumni and classmates who match what you're looking for, picks the best fits, gets their emails, drafts a personal note for each one, and can send LinkedIn connection requests for you. It will never send more than 25 in a day.
 
-**[Watch the 90-second demo](https://github.com/arpitjain099/sloan-networking-skill/releases/download/v1.1.0/sloan-networking-demo.mp4)** (names, photos and emails blurred).
+**[Watch the demo on YouTube](https://youtu.be/9o7nrLKpKl0)** (people shown are sample data).
+
+## Quick start (2 minutes)
+
+1. Log in to [MySloan](https://mysloan.mit.edu/v2/directories/people) and LinkedIn in Chrome.
+2. Give your AI the skill, one of two ways:
+   - **Copy and paste (any AI):** open [`paste/sloan-networking-prompt.md`](paste/sloan-networking-prompt.md), click "Copy raw file", and paste it as the first message of a new chat in Claude or ChatGPT.
+   - **Install once (Claude):** download [`sloan-networking.zip`](../../releases/latest/download/sloan-networking.zip) and upload it in Claude under Settings, Skills. It's then available in every chat, including the Chrome side panel.
+3. Ask who you want to meet. If your AI can control the browser (the [Claude in Chrome](https://claude.com/chrome) extension, ChatGPT agent mode or Atlas), it opens MySloan and LinkedIn tabs and does the searching itself. If not, it tells you which filters to set and you paste the results.
 
 **Who it's for:** anyone at MIT Sloan looking for a job or an internship, exploring a career switch, or who just wants to meet more fellow Sloanies. The directory has about 41,000 alumni and 2,200 current students. This helps you find the twenty who matter to you.
 

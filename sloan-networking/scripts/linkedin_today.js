@@ -18,11 +18,9 @@
 
 const _sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// Scrolls only. It never clicks anything on LinkedIn.
 async function _loadMore(isDone, maxRounds) {
   for (let i = 0; i < maxRounds && !isDone(); i++) {
-    const more = [...document.querySelectorAll('button')]
-      .find(b => /^(show|load|see) more/i.test((b.innerText || '').trim()));
-    if (more) more.click();
     window.scrollTo(0, document.body.scrollHeight);
     const main = document.querySelector('main');
     if (main) main.scrollTop = main.scrollHeight;
@@ -44,6 +42,18 @@ async function countSentLast24h() {
   return { count, complete, checked: all.length };
 }
 
+// Pending invitations sent in the last 7 days, for the weekly ceiling when there is no ledger.
+async function countSentLast7Days() {
+  if (!/invitation-manager\/sent/.test(location.pathname)) {
+    throw new Error('Open https://www.linkedin.com/mynetwork/invitation-manager/sent/ first.');
+  }
+  const within = /^Sent (just now|today|yesterday|\d+\s*(second|minute|hour|sec|min|hr|s|m|h)s?\b|[1-6]\s*days?\b)/i;
+  const stamps = () => (document.body.innerText.match(/^Sent .*$/gim) || []).map(s => s.trim());
+  await _loadMore(() => stamps().some(s => !within.test(s)), 15);
+  const all = stamps();
+  return { count: all.filter(s => within.test(s)).length, complete: all.some(s => !within.test(s)), checked: all.length };
+}
+
 async function countConnectedToday() {
   if (!/invite-connect\/connections/.test(location.pathname)) {
     throw new Error('Open https://www.linkedin.com/mynetwork/invite-connect/connections/ first.');
@@ -62,4 +72,5 @@ async function countConnectedToday() {
 if (typeof window !== 'undefined') {
   window.countSentLast24h = countSentLast24h;
   window.countConnectedToday = countConnectedToday;
+  window.countSentLast7Days = countSentLast7Days;
 }

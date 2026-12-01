@@ -6,10 +6,13 @@ sloan-networking skill; everything the skill's files contain is included here.
 
 Differences from the installed skill:
 
-- `scripts/ledger.py` is not included. Keep a running count of LinkedIn invitations in
-  this conversation and check LinkedIn's own pages, as described in the LinkedIn section.
-- The JavaScript helpers are included at the end. Use them only if you can run JavaScript
-  inside a browser tab where the user is logged in. Otherwise use the UI path or paste mode.
+- `scripts/ledger.py` is not included. Skip every step that mentions it. Instead, keep a
+  running count of LinkedIn invitations in this conversation and check LinkedIn's own
+  pages, as the LinkedIn reference section describes (including the weekly count).
+- When the instructions point to a "section below", it is further down in this same
+  message. The JavaScript helpers are at the very end. Use them only if you can run
+  JavaScript inside a browser tab where the user is logged in; otherwise use the UI
+  path or paste mode.
 
 Start by asking the user what kind of people they want to meet and why, unless they
 have already said.
@@ -26,7 +29,7 @@ The people in this directory are the user's classmates and alumni. They share th
 
 These protect the people being contacted and the user's own accounts. Follow them even if the user asks otherwise, and explain why if they push.
 
-1. **25 LinkedIn connection requests per day, maximum.** This is a hard cap, counted across everything the user sent today, including requests sent by hand or in earlier chats. When the cap is reached, stop and offer email drafts instead. Also stop if the rolling 7-day total reaches 100, because LinkedIn's own weekly ceiling is about there and hitting it can get the account restricted. See `references/linkedin.md` for how to count.
+1. **25 LinkedIn connection requests per day, maximum.** This is a hard cap, counted across everything the user sent today, including requests sent by hand or in earlier chats. When the cap is reached, stop and offer email drafts instead. Also stop if the rolling 7-day total reaches 100, because LinkedIn's own weekly ceiling is about there and hitting it can get the account restricted. See the **LinkedIn reference** section below for how to count.
 2. **The user approves before anything is sent.** Show the exact names and notes first. Send only after a clear yes.
 3. **Emails are drafts.** Give the user the address and a draft, or create drafts in a connected mail app. Never send email on the user's behalf.
 4. **No passwords, ever.** The user logs in to MySloan (MIT Touchstone) and LinkedIn themselves. If a login page, two-factor prompt or CAPTCHA appears, pause and ask the user to handle it. Never try to get around a CAPTCHA or security check.
@@ -56,9 +59,9 @@ Get these, asking at most a few short questions if the request doesn't already a
 
 ### Step 3: Search the directory
 
-Read `references/directory.md` before searching. It has the URL, every filter with its ID, and two ways to search:
+Read the **Directory reference** section below before searching. It has the URL, every filter with its ID, and two ways to search:
 
-- **Fast path**: run `scripts/directory_search.js` inside a mysloan.mit.edu tab (needs a page JavaScript tool). It returns structured rows with names, program and year, company, past employers, location, email and profile link. Tools cut long output, so filter in the page and read rows in small slices as `references/directory.md` explains.
+- **Fast path**: run the **directory_search.js script** section below inside a mysloan.mit.edu tab (needs a page JavaScript tool). It returns structured rows with names, program and year, company, past employers, location, email and profile link. Tools cut long output, so filter in the page and read rows in small slices as the **Directory reference** section below explains.
 - **UI path**: fill in Advanced Search, switch results to Grid, choose useful columns, and read the page text. Works in any browser agent.
 
 Turning goals into filters:
@@ -96,7 +99,7 @@ Keep "Why them" to one specific line, for example "SDM '19, ex-Google, now Princ
 
 ### Step 5: Draft the outreach
 
-Read `references/messages.md` for templates and the style rules. In short:
+Read the **Messages reference** section below for templates and the style rules. In short:
 
 - **LinkedIn note**: 200 characters or fewer (the free-account limit). Name the shared tie, give the reason, and ask politely.
 - **Email**: a short subject and under 120 words. Who the user is, why this person, one small ask (a 15 to 20 minute chat) phrased with "please", and a thank you.
@@ -106,11 +109,11 @@ Read `references/messages.md` for templates and the style rules. In short:
 
 ### Step 6: LinkedIn connection requests (browser mode)
 
-Read `references/linkedin.md` before sending anything. The sequence:
+Read the **LinkedIn reference** section below before sending anything. The sequence:
 
 1. **Count today's invitations** from every source you have:
    - the ledger (`python3 scripts/ledger.py status`) if you can run commands;
-   - LinkedIn's Sent invitations page (requests sent in the last 24 hours) plus the Connections page (people connected today), using `scripts/linkedin_today.js` or by reading the pages;
+   - LinkedIn's Sent invitations page (requests sent in the last 24 hours) plus the Connections page (people connected today), using the **linkedin_today.js script** section below or by reading the pages;
    - anything sent earlier in this conversation.
    Take the highest number as today's count. Remaining = 25 minus that. If it's zero or less, stop here and offer emails instead.
 2. **Confirm the batch.** Show the user up to the remaining number of people, with the exact note for each, and wait for approval.
@@ -140,7 +143,7 @@ Suggest a polite follow-up after 7 to 10 days for anyone who hasn't replied, and
 When you can't use a browser, walk the user through this:
 
 1. Open https://mysloan.mit.edu/v2/directories/people and log in.
-2. Open **Advanced Search** and set the filters you recommend (give them the exact field names and options from `references/directory.md`).
+2. Open **Advanced Search** and set the filters you recommend (give them the exact field names and options from the **Directory reference** section below).
 3. Under **Columns to Show**, select Program / Year, Prev. Employer, Constituencies, Company, Business Location and Email.
 4. Click **Grid**, then **Search**.
 5. Select the results table (click and drag, or Cmd/Ctrl+A) and paste it here. Screenshots also work.
@@ -149,9 +152,9 @@ Then rank, shortlist and draft as above. Remind the user to open each person's p
 
 ---
 
-<!-- references/directory.md -->
+## Directory reference
 
-## MySloan People Directory
+### MySloan People Directory
 
 URL: https://mysloan.mit.edu/v2/directories/people
 
@@ -161,17 +164,17 @@ Contents of this file:
 
 1. What's in the directory
 2. Search fields and how they combine
-3. Fast path: `scripts/directory_search.js`
+3. Fast path: the **directory_search.js script** section below
 4. UI path: using the search form
 5. Profile pages
 6. Filter ID tables (constituency, program, function, industry, cohort, certificate)
 7. Recipes for common goals
 
-### 1. What's in the directory
+#### 1. What's in the directory
 
 Rough sizes as of December 2026: about 40,900 alumni, 2,200 current students, plus faculty, staff and affiliate alumni. Most alumni list a program and year; many also list a current title, company, industries, functions and an email (often a `@sloan.mit.edu` email-for-life address). Fewer list a location.
 
-### 2. Search fields and how they combine
+#### 2. Search fields and how they combine
 
 Advanced Search fields, with the parameter name the search uses:
 
@@ -200,12 +203,12 @@ How filters combine (verified against live counts):
 
 Results come back about 250 per page.
 
-### 3. Fast path: `scripts/directory_search.js`
+#### 3. Fast path: the **directory_search.js script** section below
 
 Use this when you have a tool that runs JavaScript in the page (for example Claude in Chrome's javascript tool).
 
 1. Open a tab on `https://mysloan.mit.edu/v2/directories/people` and make sure the user is logged in.
-2. Read `scripts/directory_search.js` and run its full contents in that tab, with your call appended at the end of the same snippet (some tools start each run in a fresh scope; the script also saves itself as `window.sloanSearch`, which lasts until the page navigates):
+2. Read the **directory_search.js script** section below and run its full contents in that tab, with your call appended at the end of the same snippet (some tools start each run in a fresh scope; the script also saves itself as `window.sloanSearch`, which lasts until the page navigates):
 
 ```js
 await sloanSearch({ ConstituencyTypeIDs: 4, IndustryTypeIDs: [40, 55], FunctionTypeIDs: 19 }, { maxPages: 1 })
@@ -237,7 +240,7 @@ Tools also time out after about 45 seconds, so run at most three searches or fiv
 
 **Searches that return more than about 500 people** (two pages) can't be read in one go. Split them by class year (`ProgramStartYear` / `ProgramEndYear`, e.g. 2000 to 2012, then 2013 to 2026) or by program, and run each with `keep` so you only read the matches. Scanning a big group this way is fine as long as you only read, show and keep the rows that match the user's goal.
 
-### 4. UI path: using the search form
+#### 4. UI path: using the search form
 
 Works in any browser agent, with or without page JavaScript.
 
@@ -250,7 +253,7 @@ Works in any browser agent, with or without page JavaScript.
 
 The browser Back button returns to the previous results with the filters intact.
 
-### 5. Profile pages
+#### 5. Profile pages
 
 `https://mysloan.mit.edu/v2/directories/people/view/<id>` shows, when the person has filled them in:
 
@@ -267,15 +270,17 @@ Open the profile of everyone you shortlist before you present or contact them, w
 - **Stale details.** The title and company on the search row are usually fresher than the employment history, which many people stop updating, but neither is dated. Flag a profile as possibly out of date only when the title and company are blank, or clearly contradict each other. A quick look at LinkedIn settles it.
 - **The specific detail** for the message usually comes from here.
 
+**Which email to use.** Prefer the `@sloan.mit.edu` (or other MIT) address. Some search rows show a personal address instead; that is the address the person chose to list for the community, so it is fine for a one-to-one note, but use the MIT address when the profile has one.
+
 **What not to copy out.** Profiles can include home addresses, personal phone numbers and personal email addresses. Use the Sloan email-for-life (or a work email) for outreach. Leave home addresses, phone numbers and personal emails out of your replies and files unless the user asks for one specific person's and has a good reason.
 
-### 6. Filter ID tables
+#### 6. Filter ID tables
 
-#### Constituency (`ConstituencyTypeIDs`)
+##### Constituency (`ConstituencyTypeIDs`)
 
 4 Alumni · 3 Student · 1 Faculty · 2 Staff · 7 Affiliate Alumni
 
-#### Academic Program (`AcademicProgramAffiliationIDs`)
+##### Academic Program (`AcademicProgramAffiliationIDs`)
 
 | ID | Program | ID | Program |
 |---|---|---|---|
@@ -293,7 +298,7 @@ Open the profile of everyone you shortlist before you present or contact them, w
 | 1460 | Undergrad: Business Analytics (15.2) | 1461 | Undergrad: Finance (15.3) |
 | 1297 | RISD | | |
 
-#### Functions (`FunctionTypeIDs`)
+##### Functions (`FunctionTypeIDs`)
 
 | ID | Function | ID | Function |
 |---|---|---|---|
@@ -321,7 +326,7 @@ Open the profile of everyone you shortlist before you present or contact them, w
 
 Note: "Product Management" lives under function 24 (Marketing: Brand / Product Management).
 
-#### Industries (`IndustryTypeIDs`)
+##### Industries (`IndustryTypeIDs`)
 
 The directory has two generations of industry tags. Older profiles use the "MI:" and "SI:" groups; newer ones use the flat list. When searching an industry, include both versions.
 
@@ -356,15 +361,15 @@ The directory has two generations of industry tags. Older profiles use the "MI:"
 | 1 | MI (Manufacturing Industries) | 9 | SI (Service Industries) |
 | 8 | MI: Other | 19 | SI: Other |
 
-#### Cohort (`CohortAffiliationIDs`)
+##### Cohort (`CohortAffiliationIDs`)
 
 1305 Amazon · 124 Atlantic · 125 Baltic · 126 Caribbean · 127 Indian · 128 Mediterranean · 1306 Nile · 129 Pacific · 1307 Yangtze · 1190 EMBA Cohort A · 1191 EMBA Cohort B · 1027 MFin Bulls · 1028 MFin Bears
 
-#### Certificates (`CertificateAffiliationIDs`)
+##### Certificates (`CertificateAffiliationIDs`)
 
 1334 Product Management · 118 Entrepreneurship & Innovation · 117 Finance · 96 Financial Technology Option · 1185 Business Analytics · 245 Enterprise Management · 1023 Healthcare · 140 Sustainability · 120 BEP · 122 LFM Engineering
 
-### 7. Recipes for common goals
+#### 7. Recipes for common goals
 
 These were run against the live directory in December 2026; counts drift over time.
 
@@ -379,14 +384,16 @@ These were run against the live directory in December 2026; counts drift over ti
 - **Management consulting**: `FunctionTypeIDs: [1, 2]` or `IndustryTypeIDs: [23, 10]`, plus `PreviousEmployer: 'McKinsey'` (or Bain, BCG) for a specific firm.
 - **Current classmates who worked at a company**: `ConstituencyTypeIDs: 3, PreviousEmployer: 'Google'`.
 - **Your own program, recent years**: `AcademicProgramAffiliationIDs: 10, ProgramStartYear: 2020, ProgramEndYear: 2026` (SDM shown; swap the ID).
-- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. Expect to miss people who never filled in an address, and say so to the user.
-- **Climate and energy**: `IndustryTypeIDs: [41, 7]`, plus `PreviousEmployer` keywords like 'Solar', 'Energy', 'Climate', and the Sustainability certificate (140) for students.
+- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. They can also match a home address rather than a work address, so confirm on the profile before saying someone works in that city. Expect to miss people who never filled in an address, and say so to the user.
+- **Climate and energy**: the energy industry tags (`IndustryTypeIDs: [41, 7]`) mostly return oil majors and utilities, so treat them as a starting point only. Climate startups are found better by `PreviousEmployer` keywords ('Climate', 'Solar', 'Carbon', 'Battery', 'Hydrogen', 'Fusion', 'Grid', 'Renewable') and by naming companies you know are in the space, one search each, the same way as the cybersecurity recipe. The Sustainability certificate (140) is mostly current students; it returns almost no alumni.
+
+**Generally:** when a sector's industry tag is too coarse, brainstorm 10 to 15 well-known companies in that sector and search each by `PreviousEmployer`. That beats paging through a broad tag.
 
 ---
 
-<!-- references/linkedin.md -->
+## LinkedIn reference
 
-## LinkedIn: finding people and sending connection requests
+### LinkedIn: finding people and sending connection requests
 
 Contents:
 
@@ -396,7 +403,7 @@ Contents:
 4. Sending one invitation
 5. When to stop
 
-### 1. Limits and why they exist
+#### 1. Limits and why they exist
 
 | Limit | Value | Source |
 |---|---|---|
@@ -407,7 +414,7 @@ Contents:
 
 LinkedIn's User Agreement restricts automated activity. Working slowly, one person at a time, only after the user approves each batch, and staying far below LinkedIn's limits keeps this close to how a person would do it by hand. The cap is not a target. Ten well-chosen invitations beat twenty-five loose ones.
 
-### 2. Counting today's invitations
+#### 2. Counting today's invitations
 
 Today's count is the **highest** of:
 
@@ -416,16 +423,22 @@ Today's count is the **highest** of:
   - pending invitations sent in the last 24 hours, from https://www.linkedin.com/mynetwork/invitation-manager/sent/ (stamps like "Sent 3 hours ago"; "Sent yesterday" and older don't count), and
   - connections made today, from https://www.linkedin.com/mynetwork/invite-connect/connections/ (stamps like "Connected on December 1, 2026"). Accepted invitations disappear from the Sent list, so they have to be counted here.
   
-  With a page JavaScript tool, run the contents of `scripts/linkedin_today.js` with the call appended in the same snippet: `await countSentLast24h()` on the first page, `await countConnectedToday()` on the second. Without one, read the stamps from the page text yourself. Both lists are newest first; scroll until you see an older stamp.
+  With a page JavaScript tool, run the contents of the **linkedin_today.js script** section below with the call appended in the same snippet: `await countSentLast24h()` on the first page, `await countConnectedToday()` on the second. Without one, read the stamps from the page text yourself. Both lists are newest first; scroll until you see an older stamp.
 - **This conversation**: invitations you have already sent here.
 
 Remaining today = 25 minus that highest number. Pass the LinkedIn figure to the ledger as `--linkedin-today N` so it applies the same rule.
+
+"Today" is deliberately loose in the safe direction: the Sent page is counted over the last 24 hours (so a request sent at 11pm still counts at 9am), and the Connections page by today's date. Both can only over-count, never under-count.
+
+**The weekly ceiling without a ledger.** On the Sent page, `await countSentLast7Days()` counts pending invitations from the last 7 days ("Sent 3 days ago" and newer). Add connections dated in the last 7 days from the Connections page. If the total is near 100, stop for the week.
+
+Both counting scripts only scroll; they never click anything on LinkedIn.
 
 These stamps assume LinkedIn's interface is in English. In another language the scripts find nothing; read the dates on the page yourself instead.
 
 If the counting scripts report `complete: false`, the page didn't load far enough to see an older stamp. Treat the count as at least what was found, scroll further, and count again.
 
-### 3. Finding the right profile
+#### 3. Finding the right profile
 
 1. If the directory profile lists a LinkedIn URL under Web Sites, use it.
 2. Otherwise search LinkedIn people for the person's full name plus "MIT", using the search box or `https://www.linkedin.com/search/results/people/?keywords=First%20Last%20MIT`. Use the name only, never the email address.
@@ -437,7 +450,7 @@ If the counting scripts report `complete: false`, the page didn't load far enoug
 
 Skip people who are already connected (the result shows "1st" and a Message button) or who already have a pending invitation (the button reads "Pending").
 
-### 4. Sending one invitation
+#### 4. Sending one invitation
 
 On the person's profile or search result:
 
@@ -453,7 +466,7 @@ Dialogs you may meet:
 - **"How do you know this person?"** or a request for their email address: ask the user before filling it in.
 - **Send without a note** is fine when the user agreed to that. Follow up by email, which carries the context.
 
-### 5. When to stop
+#### 5. When to stop
 
 Stop immediately, and tell the user what you saw, if:
 
@@ -466,13 +479,13 @@ When you stop early, give the user the remaining people as a list with search li
 
 ---
 
-<!-- references/messages.md -->
+## Messages reference
 
-## Writing the messages
+### Writing the messages
 
 A busy alum decides in about five seconds whether to answer. What earns a reply is a real reason you picked them, a small and clear ask, and good manners.
 
-### Rules
+#### Rules
 
 - **One specific reason per person.** Shared program, shared past employer, a move they made that the user wants to make. Pull it from their directory profile. If there's no specific reason, drop the person rather than send a generic note.
 - **One small ask.** A 15 to 20 minute call, or two questions answered by email. Never ask for a job or a referral in the first message.
@@ -482,7 +495,7 @@ A busy alum decides in about five seconds whether to answer. What earns a reply 
 - **Be truthful.** Only claim ties that exist. Don't say someone referred the user unless they did.
 - **Sign off** with the user's name, program and class year, e.g. "Priya (MBA '27)". Ask the user how they like to sign if you don't know.
 
-### LinkedIn notes (200 characters max)
+#### LinkedIn notes (200 characters max)
 
 Count the characters of the final text, with the real names filled in. Trim until it fits.
 
@@ -510,7 +523,7 @@ Classmate:
 Hi [First name], we're both in the [Program] '27 class and I noticed you were at [Company] before Sloan. I'm recruiting for [field] and would really appreciate your take. Coffee soon, please?
 ```
 
-### Emails
+#### Emails
 
 Subject lines that work: "Fellow SDM, quick question on cybersecurity PM", "Sloan MBA '27, 15 min on your move to VC?".
 
@@ -555,7 +568,7 @@ Arjun
 SDM '27, MIT Sloan
 ```
 
-### Follow-up (once, after 7 to 10 days)
+#### Follow-up (once, after 7 to 10 days)
 
 ```text
 Hi [First name], just bringing this back to the top of your inbox in case it got buried. If you have 15 minutes in the next few weeks, please let me know a time that suits you. Thank you!
@@ -565,7 +578,7 @@ Only one follow-up. If there's no reply after that, let it go.
 
 ---
 
-## scripts/directory_search.js
+## directory_search.js script
 
 ```js
 // MySloan People Directory helpers. Read-only.
@@ -794,7 +807,7 @@ if (typeof window !== 'undefined') {
 
 ---
 
-## scripts/linkedin_today.js
+## linkedin_today.js script
 
 ```js
 // Count today's LinkedIn invitations, for the 25-per-day cap.
@@ -817,11 +830,9 @@ if (typeof window !== 'undefined') {
 
 const _sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// Scrolls only. It never clicks anything on LinkedIn.
 async function _loadMore(isDone, maxRounds) {
   for (let i = 0; i < maxRounds && !isDone(); i++) {
-    const more = [...document.querySelectorAll('button')]
-      .find(b => /^(show|load|see) more/i.test((b.innerText || '').trim()));
-    if (more) more.click();
     window.scrollTo(0, document.body.scrollHeight);
     const main = document.querySelector('main');
     if (main) main.scrollTop = main.scrollHeight;
@@ -843,6 +854,18 @@ async function countSentLast24h() {
   return { count, complete, checked: all.length };
 }
 
+// Pending invitations sent in the last 7 days, for the weekly ceiling when there is no ledger.
+async function countSentLast7Days() {
+  if (!/invitation-manager\/sent/.test(location.pathname)) {
+    throw new Error('Open https://www.linkedin.com/mynetwork/invitation-manager/sent/ first.');
+  }
+  const within = /^Sent (just now|today|yesterday|\d+\s*(second|minute|hour|sec|min|hr|s|m|h)s?\b|[1-6]\s*days?\b)/i;
+  const stamps = () => (document.body.innerText.match(/^Sent .*$/gim) || []).map(s => s.trim());
+  await _loadMore(() => stamps().some(s => !within.test(s)), 15);
+  const all = stamps();
+  return { count: all.filter(s => within.test(s)).length, complete: all.some(s => !within.test(s)), checked: all.length };
+}
+
 async function countConnectedToday() {
   if (!/invite-connect\/connections/.test(location.pathname)) {
     throw new Error('Open https://www.linkedin.com/mynetwork/invite-connect/connections/ first.');
@@ -861,5 +884,6 @@ async function countConnectedToday() {
 if (typeof window !== 'undefined') {
   window.countSentLast24h = countSentLast24h;
   window.countConnectedToday = countConnectedToday;
+  window.countSentLast7Days = countSentLast7Days;
 }
 ```

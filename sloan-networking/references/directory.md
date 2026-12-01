@@ -114,6 +114,8 @@ Open the profile of everyone you shortlist before you present or contact them, w
 - **Stale details.** The title and company on the search row are usually fresher than the employment history, which many people stop updating, but neither is dated. Flag a profile as possibly out of date only when the title and company are blank, or clearly contradict each other. A quick look at LinkedIn settles it.
 - **The specific detail** for the message usually comes from here.
 
+**Which email to use.** Prefer the `@sloan.mit.edu` (or other MIT) address. Some search rows show a personal address instead; that is the address the person chose to list for the community, so it is fine for a one-to-one note, but use the MIT address when the profile has one.
+
 **What not to copy out.** Profiles can include home addresses, personal phone numbers and personal email addresses. Use the Sloan email-for-life (or a work email) for outreach. Leave home addresses, phone numbers and personal emails out of your replies and files unless the user asks for one specific person's and has a good reason.
 
 ## 6. Filter ID tables
@@ -226,5 +228,7 @@ These were run against the live directory in December 2026; counts drift over ti
 - **Management consulting**: `FunctionTypeIDs: [1, 2]` or `IndustryTypeIDs: [23, 10]`, plus `PreviousEmployer: 'McKinsey'` (or Bain, BCG) for a specific firm.
 - **Current classmates who worked at a company**: `ConstituencyTypeIDs: 3, PreviousEmployer: 'Google'`.
 - **Your own program, recent years**: `AcademicProgramAffiliationIDs: 10, ProgramStartYear: 2020, ProgramEndYear: 2026` (SDM shown; swap the ID).
-- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. Expect to miss people who never filled in an address, and say so to the user.
-- **Climate and energy**: `IndustryTypeIDs: [41, 7]`, plus `PreviousEmployer` keywords like 'Solar', 'Energy', 'Climate', and the Sustainability certificate (140) for students.
+- **Alumni in a city**: add `City: 'San Francisco'` or `StateIDs: 'CA'` or `CountryIDs: 'SGP'`. These filters work even though the Business Location column in results is usually empty; the city is often only visible on the profile. They can also match a home address rather than a work address, so confirm on the profile before saying someone works in that city. Expect to miss people who never filled in an address, and say so to the user.
+- **Climate and energy**: the energy industry tags (`IndustryTypeIDs: [41, 7]`) mostly return oil majors and utilities, so treat them as a starting point only. Climate startups are found better by `PreviousEmployer` keywords ('Climate', 'Solar', 'Carbon', 'Battery', 'Hydrogen', 'Fusion', 'Grid', 'Renewable') and by naming companies you know are in the space, one search each, the same way as the cybersecurity recipe. The Sustainability certificate (140) is mostly current students; it returns almost no alumni.
+
+**Generally:** when a sector's industry tag is too coarse, brainstorm 10 to 15 well-known companies in that sector and search each by `PreviousEmployer`. That beats paging through a broad tag.
