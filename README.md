@@ -108,7 +108,7 @@ tests/                       unit tests (python3 -m unittest discover -s tests)
 
 ## Feedback
 
-Built by Arpit Jain (MIT SDM). If a filter stops working because MySloan changed, or you have an idea, please open an issue or a pull request. Thank you!
+Built by Arpit Jain (MIT SDM). If it helped you, please star the repo so more Sloanies can find it. If a filter stops working because MySloan changed, or you have an idea, please open an issue or a pull request. Thank you!
 
 ## License
 
